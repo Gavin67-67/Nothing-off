@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+
+pause_key() {
+  read -r -n 1 -s -p "Press any key to continue..."
+  echo ""
+}
+
+shutdown_sim() {
+  local seconds="$1"
+  local msg="$2"
+  echo "$msg"
+  for ((i=seconds; i>0; i--)); do
+    printf "\rRebooting in %d seconds..." "$i"
+    sleep 1
+  done
+  echo ""
+  echo "APRIL FOOLS! (No actual shutdown was triggered.)"
+}
+
+echo "SYSTEM HAS DETECTED A VIRUS, WOULD YOU LIKE TO TERMINATE?"
+echo "-"
+printf "PROCEED WITH VIRUS TERMINATION(Y/N)=>"
+read -r cho
+
+case "$cho" in
+  [Yy]) ;;
+  *)
+    shutdown_sim 5 "System is shutting down to prevent any further damage"
+    exit 0
+    ;;
+esac
+
+echo "VIRUS HAS BEEN DELETED"
+pause_key
+echo "PLEASE ALLOW SYSTEM TO PERFORM A SAFETY CHECK"
+pause_key
+echo "SYSTEM CHECK"
+echo "HARD DRIVE - FAILED"
+echo "-"
+echo "RAM - FAILED"
+echo "-"
+echo "DISK DRIVE - FAILED"
+echo "-"
+echo "CONNECTION - FAILED"
+echo "-"
+printf "SYSTEM SUGGESTS YOU DELETE ALL FILES TO RESUME(Y/N)=>"
+read -r cho
+
+case "$cho" in
+  [Yy])
+    echo "SYSTEM HAS DELETED ALL FILES"
+    echo "-"
+    echo "PLEASE ALLOW SYSTEM TO PERFORM A SAFETY CHECK"
+    pause_key
+    echo "SYSTEM CHECK"
+    echo "HARD DRIVE - FAILED"
+    echo "-"
+    echo "RAM - FAILED"
+    echo "-"
+    echo "DISK DRIVE - FAILED"
+    echo "-"
+    echo "CONNECTION - FAILED"
+    echo "-"
+    echo "SYSTEM IS SHUTTING DOWN IN 20 SECONDS TO PROTECT FROM DAMAGE"
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+      echo "APRIL FOOLS! HAHAHAHAHAHA"
+      # Optional real reboot on macOS (requires sudo):
+      # sudo shutdown -r +1 "APRIL FOOLS! HAHAHAHAHAHA"
+    else
+      shutdown_sim 20 "APRIL FOOLS! HAHAHAHAHAHA"
+    fi
+    ;;
+  *)
+    shutdown_sim 5 "System is shutting down to prevent any further damage"
+    ;;
+esac
